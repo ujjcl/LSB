@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}نتيجة التشفير — LSB v{{ app_version }}{% endblock %}
+
+{% block content %}
+<div class="glass-card p-6 md:p-8 space-y-8">
+  <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+        <i class="fas fa-check text-xl"></i>
+      </div>
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold gradient-text">تم الإخفاء بنجاح</h1>
+        <p class="text-xs text-slate-400 ltr-code">{{ timestamp }}</p>
+      </div>
+    </div>
+    <span class="text-xs text-amber-300 bg-amber-900/25 border border-amber-600/30 px-3 py-1.5 rounded-lg">
+      تُحذف الصورة من الخادم تلقائيًا بعد {{ ttl_hours }} ساعة
+    </span>
+  </header>
+
+  <div class="grid lg:grid-cols-2 gap-8 items-start">
+    <!-- Stego Image Preview & Actions -->
+    <div class="space-y-4">
+      <div class="sub-card p-3 flex items-center justify-center">
+        <img src="{{ image_url }}" alt="الصورة الناتجة" class="max-h-72 w-auto rounded-lg object-contain">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="{{ image_url }}" download="stego_{{ file_id }}.png"
+           class="btn-primary py-3 px-4 rounded-xl font-medium flex items-center justify-center gap-2">
+          <i class="fas fa-download"></i>
+          <span>تحميل الصورة (PNG)</span>
+        </a>
+        <a href="{{ share_url }}"
+           class="btn-secondary py-3 px-4 rounded-xl font-medium flex items-center justify-center gap-2">
+          <i class="fas fa-share-alt"></i>
+          <span>صفحة المشاركة و QR</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        ملاحظة: أرسل الصورة كملف (Document) دون ضغط؛ إعادة حفظها بصيغة JPG أو إرسالها كصورة مضغوطة تتلف البتات المخفية.
+      </p>
+    </div>
+
+    <!-- Image Quality & Capacity Metrics -->
+    <div class="space-y-4">
+      <div class="sub-card p-5 space-y-3">
+        <h2 class="text-lg font-bold text-indigo-300 flex items-center gap-2">
+          <i class="fas fa-chart-line"></i>
+          <span>مقاييس المقارنة البصرية</span>
+        </h2>
+        <div class="flex justify-between items-center bg-slate-900/60 p-3.5 rounded-lg">
+          <div>
+            <p class="text-sm font-medium text-slate-200">PSNR</p>
+            <p class="text-xs text-slate-400">كلما ارتفع كان الفرق البصري أقل</p>
+          </div>
+          <span class="ltr-code text-lg font-bold text-emerald-400">{{ psnr }}</span>
+        </div>
+        <div class="flex justify-between items-center bg-slate-900/60 p-3.5 rounded-lg">
+          <div>
+            <p class="text-sm font-medium text-slate-200">MSE</p>
+            <p class="text-xs text-slate-400">متوسط مربع الخطأ بين الصورتين (الأقل أفضل)</p>
+          </div>
+          <span class="ltr-code text-lg font-bold text-sky-400">{{ mse }}</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center text-sm">
+        <div class="sub-card p-3">
+          <p class="text-xs text-slate-400">الصيغة</p>
+          <p class="font-semibold ltr-code mt-0.5">{{ file_format }}</p>
+        </div>
+        <div class="sub-card p-3">
+          <p class="text-xs text-slate-400">الدقة</p>
+          <p class="font-semibold ltr-code mt-0.5">{{ resolution }}</p>
+        </div>
+        <div class="sub-card p-3">
+          <p class="text-xs text-slate-400">حجم الملف</p>
+          <p class="font-semibold ltr-code mt-0.5">{{ file_size }}</p>
+        </div>
+        <div class="sub-card p-3">
+          <p class="text-xs text-slate-400">حجم الحمولة</p>
+          <p class="font-semibold ltr-code mt-0.5">{{ payload_size }}</p>
+        </div>
+        <div class="sub-card p-3">
+          <p class="text-xs text-slate-400">السعة الكلية</p>
+          <p class="font-semibold ltr-code mt-0.5">{{ capacity_size }}</p>
+        </div>
+        <div class="sub-card p-3">
+          <p class="text-xs text-slate-400">نسبة الاستخدام</p>
+          <p class="font-semibold ltr-code mt-0.5">{{ capacity_used_pct }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pt-4 border-t border-slate-700/60 flex flex-wrap gap-3">
+    <a href="{{ url_for('main.index') }}" class="btn-secondary px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
+      <i class="fas fa-arrow-right"></i>
+      <span>إخفاء رسالة أخرى</span>
+    </a>
+    <a href="{{ url_for('main.index') }}#decrypt" class="btn-secondary px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
+      <i class="fas fa-unlock-alt"></i>
+      <span>اختبار الاستخراج الآن</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

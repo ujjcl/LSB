@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}تنبيه — LSB v{{ app_version }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto glass-card p-6 md:p-8 space-y-6">
+  <div class="flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-red-900/40 border border-red-700/50 flex items-center justify-center text-red-400 shrink-0">
+      <i class="fas fa-exclamation-triangle text-xl"></i>
+    </div>
+    <h1 class="text-2xl font-bold text-red-300">تعذّر إكمال الطلب</h1>
+  </div>
+
+  <div class="bg-red-900/20 border border-red-700/40 rounded-xl p-5 text-red-200 text-base">
+    {{ message }}
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    <a href="{{ url_for('main.index') }}" class="btn-primary px-6 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
+      <i class="fas fa-home"></i>
+      <span>العودة للرئيسية</span>
+    </a>
+    <button type="button" onclick="window.history.back()" class="btn-secondary px-6 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
+      <i class="fas fa-arrow-right"></i>
+      <span>رجوع</span>
+    </button>
+  </div>
+</div>
+{% endblock %}
