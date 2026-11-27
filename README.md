@@ -4,7 +4,7 @@
 ![Flask](https://img.shields.io/badge/Flask-Web_App-green)
 ![Cryptography](https://img.shields.io/badge/Encryption-Fernet-orange)
 
-A modest Flask web application (built as a cybersecurity graduation project) for hiding encrypted text inside images using Least Significant Bit (LSB) steganography. Before embedding, the message is encrypted with Python's `Fernet` (`AES-128-CBC` + `HMAC-SHA256`), and bits are distributed across pixels in a key-seeded pseudorandom order.
+A Flask web application (built as a cybersecurity graduation project) for hiding encrypted text inside images using Least Significant Bit (LSB) steganography. Before embedding, the message is encrypted with Python's `Fernet` (`AES-128-CBC` + `HMAC-SHA256`), and bits are distributed across pixels in a key-seeded pseudorandom order.
 
 The web interface is in Arabic.
 
