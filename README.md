@@ -14,7 +14,7 @@ The web interface is in Arabic.
 
 [https://lsb-tjxx.onrender.com](https://lsb-tjxx.onrender.com)
 
-> **Note:** The live demo runs an older version of the project (prior to v3.0) and is hosted on a free tier, so it may sleep when idle and take around a minute to wake up.
+> **Note:** Hosted on a free tier, so the server may sleep when idle and take around a minute to wake up.
 
 ---
 
