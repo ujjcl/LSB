@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}توليد وإدارة المفاتيح — LSB v{{ app_version }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+  <!-- Generator Card -->
+  <section class="glass-card p-6 md:p-8 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold gradient-text">توليد مفتاح Fernet</h1>
+        <p class="text-xs text-slate-400 mt-1">
+          مفتاح قياسي بطول 32 بايت (44 حرفًا بتنسيق URL-safe Base64)
+        </p>
+      </div>
+      <button type="button" id="regen-key-btn" class="btn-secondary px-4 py-2 rounded-xl text-sm inline-flex items-center gap-2">
+        <i class="fas fa-rotate"></i>
+        <span>مفتاح جديد</span>
+      </button>
+    </div>
+
+    <div class="sub-card p-4 flex items-center justify-between gap-3">
+      <code id="generated-key" class="ltr-code text-sm sm:text-base text-indigo-200 break-all">...</code>
+      <button type="button" id="copy-generated-btn" title="نسخ المفتاح"
+              class="btn-primary px-3.5 py-2.5 rounded-lg shrink-0">
+        <i class="fas fa-copy"></i>
+      </button>
+    </div>
+
+    <form id="save-key-form" class="flex flex-col sm:flex-row gap-3">
+      <input type="text" id="key-label-input" maxlength="80"
+             class="form-input flex-1 px-4 py-3 rounded-xl text-sm"
+             placeholder="تسمية اختيارية (مثلًا: تجربة 1)">
+      <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+        <i class="fas fa-bookmark"></i>
+        <span>حفظ في هذا المتصفح</span>
+      </button>
+    </form>
+
+    <div class="bg-amber-900/20 border border-amber-600/30 rounded-xl p-3.5 text-xs text-amber-200 flex items-start gap-2.5">
+      <i class="fas fa-circle-info mt-0.5 text-amber-400"></i>
+      <p>
+        لا يخزّن الخادم أي مفاتيح. المفاتيح التي تحفظها هنا تُخزَّن محليًا داخل
+        <span class="ltr-code">localStorage</span> في متصفحك فقط، وتُفقد عند مسح بيانات المتصفح.
+      </p>
+    </div>
+  </section>
+
+  <!-- Saved Keys List -->
+  <section class="glass-card p-6 md:p-8 space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <h2 class="text-xl font-bold text-indigo-300">المفاتيح المحفوظة محليًا</h2>
+      <div class="flex items-center gap-2">
+        <input type="text" id="keys-search"
+               class="form-input px-3.5 py-2 rounded-lg text-sm w-full sm:w-56"
+               placeholder="بحث بالاسم أو المفتاح...">
+        <button type="button" id="clear-all-keys"
+                class="hidden bg-red-900/40 hover:bg-red-800/60 border border-red-700/40 text-red-200 px-3 py-2 rounded-lg text-xs shrink-0">
+          مسح الكل
+        </button>
+      </div>
+    </div>
+
+    <div id="saved-keys-list" class="space-y-3"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/keys.js') }}"></script>
+{% endblock %}

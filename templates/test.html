@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}تجربة سريعة — LSB v{{ app_version }}{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto space-y-6">
+  <header class="text-center space-y-2">
+    <h1 class="text-3xl font-bold gradient-text">تجربة الاستخراج</h1>
+    <p class="text-sm text-slate-300">
+      هذه صورة جاهزة تحتوي على رسالة مخفية بالإصدار {{ app_version }}. حمّلها وانسخ المفتاح وجرّب استخراج النص.
+    </p>
+  </header>
+
+  <section class="glass-card p-6 space-y-4">
+    <h2 class="text-lg font-bold text-indigo-300 flex items-center gap-2">
+      <i class="fas fa-image"></i>
+      <span>1. الصورة المشفّرة التجريبية</span>
+    </h2>
+    <div class="sub-card p-2">
+      <img src="{{ demo_image_url }}" alt="صورة تجريبية مشفّرة" class="w-full rounded-lg object-cover">
+    </div>
+    <a href="{{ demo_image_url }}" download="encrypted_demo.png"
+       class="btn-primary w-full py-3 px-4 rounded-xl font-medium flex items-center justify-center gap-2">
+      <i class="fas fa-download"></i>
+      <span>تحميل الصورة التجريبية (PNG)</span>
+    </a>
+  </section>
+
+  <section class="glass-card p-6 space-y-4">
+    <h2 class="text-lg font-bold text-indigo-300 flex items-center gap-2">
+      <i class="fas fa-key text-yellow-400"></i>
+      <span>2. مفتاح التجربة</span>
+    </h2>
+    <div class="sub-card p-4">
+      <code id="demo-key-text" class="ltr-code block text-sm text-sky-300 break-all">{{ demo_key }}</code>
+    </div>
+    <button type="button" id="copy-demo-key"
+            class="btn-secondary w-full py-3 px-4 rounded-xl font-medium flex items-center justify-center gap-2">
+      <i class="fas fa-copy"></i>
+      <span>نسخ المفتاح</span>
+    </button>
+  </section>
+
+  <div class="flex flex-col sm:flex-row gap-3">
+    <a href="{{ url_for('main.index') }}#decrypt"
+       class="btn-primary flex-1 py-3 px-4 rounded-xl text-center font-medium flex items-center justify-center gap-2">
+      <i class="fas fa-unlock-alt"></i>
+      <span>الانتقال لفك التشفير</span>
+    </a>
+    <a href="{{ url_for('main.about') }}"
+       class="btn-secondary flex-1 py-3 px-4 rounded-xl text-center font-medium flex items-center justify-center gap-2">
+      <i class="fas fa-cogs"></i>
+      <span>كيف يعمل؟</span>
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("copy-demo-key");
+    const keyEl = document.getElementById("demo-key-text");
+    if (btn && keyEl) {
+      btn.addEventListener("click", () => {
+        window.LSB.copyText(keyEl.textContent.trim(), "تم نسخ مفتاح التجربة");
+      });
+    }
+  });
+</script>
+{% endblock %}
